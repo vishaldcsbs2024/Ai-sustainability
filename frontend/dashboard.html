@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenGuard AI | Live Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard" data-live="true">
+  <div class="animated-grid"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-text">GreenGuard AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="predictions.html" class="nav-link">Predictions</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="sustainability.html" class="nav-link">Impact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost" id="themeToggle" aria-label="Toggle theme">Dark/Light</button>
+        <span class="status-pill" id="liveStatus">Live via WebSocket</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h1>Live Monitoring Dashboard</h1>
+              <p>Streaming transformations with rolling averages and spike detection.</p>
+            </div>
+            <div class="dashboard-controls">
+              <button class="btn ghost" id="refreshData" title="Refresh data">
+                <span>⟳</span> Refresh
+              </button>
+              <button class="btn ghost" id="exportData" title="Export CSV">
+                <span>⬇</span> Export
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="grid sensor-grid">
+          <div class="card sensor-card">
+            <p>Temperature</p>
+            <h2 id="tempValue">--</h2>
+            <span class="badge normal" id="tempBadge">Normal</span>
+          </div>
+          <div class="card sensor-card">
+            <p>Vibration</p>
+            <h2 id="vibrationValue">--</h2>
+            <span class="badge warning" id="vibrationBadge">Warning</span>
+          </div>
+          <div class="card sensor-card">
+            <p>Power Consumption</p>
+            <h2 id="powerValue">--</h2>
+            <span class="badge normal" id="powerBadge">Normal</span>
+          </div>
+          <div class="card sensor-card">
+            <p>Efficiency Score</p>
+            <h2 id="efficiencyValue">--</h2>
+            <span class="badge critical" id="efficiencyBadge">Critical</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid charts-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Energy Usage (kW)</h3>
+            <p>Rolling average: 5 min</p>
+          </div>
+          <canvas id="energyChart" height="50"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Anomaly Score</h3>
+            <p>Spike detection indicators</p>
+          </div>
+          <canvas id="anomalyChart" height="50"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Efficiency Score</h3>
+            <p>Higher is better</p>
+          </div>
+          <canvas id="efficiencyChart" height="50"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="grid insight-grid">
+          <div class="card insight">
+            <h3>Streaming Health</h3>
+            <p id="streamHealth" style="font-weight: 600;">Loading...</p>
+          </div>
+          <div class="card insight">
+            <h3>Spike Events</h3>
+            <p id="spikeEvents">Loading...</p>
+          </div>
+          <div class="card insight">
+            <h3>Operator Notes</h3>
+            <p>Loading system status...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark"></span>
+          <span class="brand-text">GreenGuard AI</span>
+        </div>
+        <p>Real-time predictive maintenance for energy-efficient industries.</p>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <p>Crimson Knights</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>greenguard.ai@demo.in</p>
+      </div>
+      <div>
+        <h4>Year</h4>
+        <p id="currentYear"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="notifications.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenGuard AI | Failure Prediction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="predictions">
+  <div class="animated-grid"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-text">GreenGuard AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="predictions.html" class="nav-link">Predictions</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="sustainability.html" class="nav-link">Impact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost" id="themeToggle" aria-label="Toggle theme">Dark/Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h1>Failure Prediction</h1>
+          <p>ML-driven risk visibility with Logistic Regression and Isolation Forest outputs.</p>
+        </div>
+        <div class="grid prediction-grid">
+          <div class="card prediction-card">
+            <h3>Equipment Health Score</h3>
+            <div class="gauge" data-value="82"></div>
+            <p class="hint">Loading...</p>
+          </div>
+          <div class="card prediction-card">
+            <h3>Predicted Failure Probability</h3>
+            <div class="gauge warning" data-value="36"></div>
+            <p class="hint">Loading...</p>
+          </div>
+          <div class="card prediction-card">
+            <h3>Remaining Useful Life</h3>
+            <div class="rul">-- days</div>
+            <p class="hint">Based on current trends</p>
+          </div>
+          <div class="card prediction-card">
+            <h3>Maintenance Recommendation</h3>
+            <ul class="recommendations">
+              <li>Loading recommendations...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Logistic Regression Risk Curve</h3>
+            <p>Failure probability forecast</p>
+          </div>
+          <canvas id="riskChart" height="50"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Isolation Forest Outlier Score</h3>
+            <p>Higher is more anomalous</p>
+          </div>
+          <canvas id="outlierChart" height="50"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark"></span>
+          <span class="brand-text">GreenGuard AI</span>
+        </div>
+        <p>Real-time predictive maintenance for energy-efficient industries.</p>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <p>Crimson Knights</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>greenguard.ai@demo.in</p>
+      </div>
+      <div>
+        <h4>Year</h4>
+        <p id="currentYear"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="notifications.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

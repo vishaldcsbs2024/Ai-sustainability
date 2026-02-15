@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenGuard AI | Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="assistant">
+  <div class="animated-grid"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-text">GreenGuard AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="predictions.html" class="nav-link">Predictions</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="sustainability.html" class="nav-link">Impact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost" id="themeToggle" aria-label="Toggle theme">Dark/Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h1>AI Maintenance Assistant</h1>
+          <p>RAG-based assistant that answers technician questions with citations.</p>
+        </div>
+        <div class="chat-layout">
+          <div class="card chat-card">
+            <div class="chat-suggestions" id="chatSuggestions">
+              <p>Quick questions:</p>
+              <button class="suggestion-chip" data-question="What is the current temperature status?">Temperature status</button>
+              <button class="suggestion-chip" data-question="How is the vibration level?">Vibration level</button>
+              <button class="suggestion-chip" data-question="What maintenance is recommended?">Maintenance advice</button>
+              <button class="suggestion-chip" data-question="Check power consumption">Power status</button>
+            </div>
+            <div class="chat-window" id="chatWindow">
+              <div class="message bot fade-in">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                  <p>Hi! I'm your AI maintenance assistant. Ask me about equipment status, maintenance procedures, or safety protocols.</p>
+                  <span class="meta">Ready · RAG-powered · Real-time context</span>
+                </div>
+              </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+              <span></span><span></span><span></span>
+              <span class="typing-text">Assistant is thinking...</span>
+            </div>
+            <div class="chat-input">
+              <input type="text" placeholder="Ask about sensors, maintenance, or safety..." id="chatInput" />
+              <button class="btn primary" id="sendChat" disabled>
+                <span>Send</span>
+              </button>
+            </div>
+          </div>
+          <div class="card assistant-panel">
+            <h3>Assistant Status</h3>
+            <div class="status-indicator" id="assistantStatus">
+              <span class="status-dot online"></span>
+              <span>Online</span>
+            </div>
+            <ul>
+              <li>Endpoint: <span class="mono">POST /chat</span></li>
+              <li>Latency: <span id="chatLatency">-- ms</span></li>
+              <li>Context: <span id="contextSource">Real-time sensors</span></li>
+              <li>Messages: <span id="messageCount">0</span></li>
+            </ul>
+            <div class="live-metrics">
+              <h4>Current Equipment State</h4>
+              <div class="metric-row">
+                <span>Temp:</span> <span id="miniTemp">--</span>
+              </div>
+              <div class="metric-row">
+                <span>Vibration:</span> <span id="miniVib">--</span>
+              </div>
+              <div class="metric-row">
+                <span>Power:</span> <span id="miniPower">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark"></span>
+          <span class="brand-text">GreenGuard AI</span>
+        </div>
+        <p>Real-time predictive maintenance for energy-efficient industries.</p>
+      </div>
+      <div>
+        <h4>Team</h4>
+        <p>Crimson Knights</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>greenguard.ai@demo.in</p>
+      </div>
+      <div>
+        <h4>Year</h4>
+        <p id="currentYear"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="notifications.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
